@@ -50,8 +50,7 @@ button{cursor:pointer}
 .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .hero h1{font-size:clamp(46px,8.5vw,96px);line-height:.94;letter-spacing:-.045em;margin:22px 0 18px;font-weight:700}
-.hero h1 .hl{position:relative;white-space:nowrap;color:var(--acc)}
-.hero h1 .hl svg{position:absolute;left:0;bottom:-.26em;width:100%;height:.3em}
+.hero h1 .hl{display:inline-block;white-space:nowrap;color:var(--acc);padding-bottom:.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 15 Q 50 4 100 12 T 198 8' fill='none' stroke='%23ff6a4d' stroke-width='6' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E") no-repeat 0 100%/100% .16em}
 .hero p{max-width:600px;color:var(--mut);font-size:18.5px;margin:0 0 26px}
 .stats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}
 .stat{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 18px;box-shadow:var(--sh-sm);min-width:118px}
@@ -120,7 +119,7 @@ footer a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)
 <div class="w">
 <section class="hero">
 <span class="eyebrow"><span class="dot"></span>Free forever &middot; runs 100% in your browser</span>
-<h1>Every little tool,<br><span class="hl">one tab.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 15 Q 50 4 100 12 T 198 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".45"/></svg></span></h1>
+<h1>Every little tool,<br><span class="hl">one tab.</span></h1>
 <p>Text, code, data, color and math tools that run right here on your device. No sign-up. No uploads. Nothing you type ever leaves this page.</p>
 <div class="stats">
 <div class="stat"><b id="n">0</b><span>tools</span></div>
