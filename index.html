@@ -107,6 +107,30 @@ textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospac
 footer{margin:70px 0 34px;padding-top:22px;border-top:2px solid var(--line);color:var(--mut);font-size:14.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 footer a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- file reader ---------- */
+.plus{flex:none;width:42px;height:42px;border-radius:12px;border:2px solid var(--line);background:var(--acc);color:#fff;font:600 28px/1 "Space Grotesk",sans-serif;display:grid;place-items:center;padding:0 0 3px;box-shadow:var(--sh-sm);transition:transform .08s,box-shadow .08s}
+.plus:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.plus:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+.fab{position:fixed;right:18px;bottom:18px;z-index:25;width:62px;height:62px;border-radius:20px;font-size:38px;box-shadow:var(--sh)}
+.drop{display:grid;gap:6px;justify-items:center;text-align:center;border:2px dashed var(--line);border-radius:16px;padding:28px 16px;background:var(--card);cursor:pointer}
+.drop.over{border-color:var(--acc);background:var(--acc-soft)}
+.drop .big{font:700 40px/1 "Space Grotesk",sans-serif;color:var(--acc)}
+.drop b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.drop span{color:var(--mut);font-size:14px}
+.drop input{display:none}
+.fres{border:2px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.fres .fh{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px;border-bottom:2px solid var(--line)}
+.fres .fh b{word-break:break-all}
+.fres .tag{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid var(--line);border-radius:99px;padding:2px 10px;background:var(--acc-soft)}
+.fres .fb{padding:12px 14px;display:grid;gap:10px}
+.fres img.pv{max-width:100%;max-height:260px;border-radius:10px;border:2px solid var(--line);justify-self:start}
+.fres .st{color:var(--mut);font-size:14px}
+.fres .bar{height:8px;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg)}
+.fres .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+.fres .pg{font:700 12.5px "Space Grotesk",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-top:4px}
+.fres .out{max-height:360px;overflow:auto}
+@media(max-width:560px){.fab{right:14px;bottom:14px}}
 </style></head><body>
 <div class="topbar"><div class="w">
 <a class="logo" href="/"><span class="mark"><svg viewBox="0 0 64 64" fill="none"><circle cx="22" cy="24" r="8" fill="#ff4d2e"/><circle cx="42" cy="24" r="8" fill="#ffb020"/><circle cx="22" cy="42" r="8" fill="#3b82f6"/><circle cx="42" cy="42" r="8" fill="#10b981"/></svg></span>all<b>in</b>one</a>
@@ -120,10 +144,10 @@ footer a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)
 <section class="hero">
 <span class="eyebrow"><span class="dot"></span>Free forever &middot; runs 100% in your browser</span>
 <h1>Every little tool,<br><span class="hl">one tab.</span></h1>
-<p>Text, code, data, color and math tools that run right here on your device. No sign-up. No uploads. Nothing you type ever leaves this page.</p>
+<p>Text, code, data, color and math tools that run right here on your device. No sign-up. Nothing you type or open here is sent anywhere.</p>
 <div class="stats">
 <div class="stat"><b id="n">0</b><span>tools</span></div>
-<div class="stat"><b>0</b><span>uploads</span></div>
+<div class="stat"><b>0</b><span>files sent out</span></div>
 <div class="stat"><b>0</b><span>accounts</span></div>
 <div class="stat"><b>&infin;</b><span>uses</span></div>
 </div>
@@ -131,6 +155,7 @@ footer a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
 <input id="q" placeholder="Search tools, e.g. json, password, words..." autofocus>
 <kbd>/ to search</kbd>
+<button class="plus" id="plus1" type="button" aria-label="Upload a file (image, PDF or text)" title="Upload an image, PDF or text file">+</button>
 </div>
 </section>
 
@@ -147,6 +172,10 @@ footer a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)
 </footer>
 </div>
 
+<button class="plus fab" id="plus2" type="button" aria-label="Upload a file (image, PDF or text)">+</button>
+<dialog id="udlg"><div class="dh"><h3>Read a file</h3><button class="btn" id="ucl">Close</button></div><div class="db">
+<label class="drop" id="drop"><span class="big">+</span><b>Tap to add a file</b><span>Image, PDF or TXT. Pick from your phone, take a photo or drop it here. Read on your device, never uploaded.</span><input id="fin" type="file" multiple accept="image/*,application/pdf,.pdf,text/plain,.txt"></label>
+<div id="fout" style="display:grid;gap:12px"></div></div></dialog>
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="btn" id="cl">Close</button></div><div class="db" id="dbody"></div></dialog>
 <script>
 const $=s=>document.querySelector(s);
@@ -190,4 +219,54 @@ $('#cl').onclick=()=>$('#dlg').close();
 $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
 $('#th').onclick=()=>{const d=document.documentElement;const k=d.dataset.t==='dark'?'light':'dark';d.dataset.t=k;$('#thl').textContent=k==='dark'?'Light':'Dark';try{localStorage.setItem('aio-t',k)}catch(e){}};
 try{if(localStorage.getItem('aio-t')==='dark'){document.documentElement.dataset.t='dark';$('#thl').textContent='Light'}}catch(e){}
+/* ---------- file reader: image, PDF, txt. All on-device. ---------- */
+const PDFJS='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',PDFW='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const LIB={};
+const loadJS=u=>LIB[u]||(LIB[u]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete LIB[u];no(new Error('Could not load the reader library. Check your connection and try again.'))};document.head.append(s)}));
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const size=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const kind=f=>{const n=f.name.toLowerCase();if(f.type==='application/pdf'||n.endsWith('.pdf'))return'pdf';if(f.type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp)$/.test(n))return'image';if(f.type.startsWith('text/')||/\.(txt|md|csv|log|json)$/.test(n))return'txt';return''};
+let ocr=null;
+async function ocrOf(src,prog){await loadJS(TESS);if(!ocr)ocr=await Tesseract.createWorker('eng',1,{logger:m=>{if(ocr&&ocr._cb&&m.status==='recognizing text')ocr._cb(m.progress)}});ocr._cb=prog;const r=await ocr.recognize(src);return r.data.text.trim()}
+async function readPdf(f,box,st,bar,add){
+await loadJS(PDFJS);pdfjsLib.GlobalWorkerOptions.workerSrc=PDFW;
+const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+let all=[],scanned=0;
+for(let p=1;p<=pdf.numPages;p++){
+st.textContent=`Reading page ${p} of ${pdf.numPages}...`;bar.style.width=(p-1)/pdf.numPages*100+'%';
+const pg=await pdf.getPage(p);const tc=await pg.getTextContent();let out='',last=null;
+for(const it of tc.items){const y=it.transform[5];if(last!==null&&Math.abs(y-last)>2&&!out.endsWith('\n'))out+='\n';out+=it.str;if(it.hasEOL&&!out.endsWith('\n'))out+='\n';last=y}
+out=out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+if(!out){st.textContent=`Page ${p}: no text layer, reading it as an image...`;const vp=pg.getViewport({scale:2});const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;out=await ocrOf(cv,x=>{bar.style.width=((p-1+x)/pdf.numPages*100)+'%'});scanned++}
+all.push('--- Page '+p+' ---\n'+(out||'(no readable text on this page)'));
+}
+bar.style.width='100%';
+return {text:all.join('\n\n'),note:`${pdf.numPages} page${pdf.numPages>1?'s':''}`+(scanned?`, ${scanned} read with OCR`:'')};
+}
+async function handle(f){
+const k=kind(f);const card=mk('div','fres');const fh=mk('div','fh');const nm=mk('b',null,f.name);const tg=mk('span','tag',k?k==='txt'?'text':k:'unknown');fh.append(nm,tg);
+const fb=mk('div','fb');const st=mk('div','st','Starting...');const barw=mk('div','bar');const bar=mk('i');barw.append(bar);fb.append(st,barw);card.append(fh,fb);$('#fout').prepend(card);
+try{
+if(!k)throw Error('This file type is not supported. Use an image, PDF or TXT file.');
+let text='',note='';
+if(k==='txt'){text=await f.text();note=`${text.split('\n').length} lines`;bar.style.width='100%'}
+else if(k==='pdf'){const r=await readPdf(f,fb,st,bar);text=r.text;note=r.note}
+else{const url=URL.createObjectURL(f);const im=mk('img','pv');im.src=url;im.alt='Preview of '+f.name;fb.insertBefore(im,st);st.textContent='Reading text in the image (the first time loads a small language file)...';text=await ocrOf(f,x=>{bar.style.width=Math.round(x*100)+'%'});note='text found in image'}
+barw.remove();
+st.textContent=`${size(f.size)}, ${note}. Nothing left your device.`;
+const out=mk('div','out',text||'No readable text found.');out.dataset.out='1';
+const row=mk('div','row');const cp=mk('button','btn','Copy text');cp.type='button';cp.onclick=async()=>{try{await navigator.clipboard.writeText(text);cp.textContent='Copied'}catch(e){cp.textContent='Copy failed'}setTimeout(()=>cp.textContent='Copy text',1500)};
+const dl=mk('button','btn','Save as .txt');dl.type='button';dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=f.name.replace(/\.[^.]+$/,'')+'.txt';a.click()};
+row.append(cp,dl);fb.append(out,row);
+}catch(e){barw.remove();st.textContent='Error: '+e.message;st.style.color='var(--acc)'}
+}
+async function files(list){for(const f of list)await handle(f)}
+const openU=()=>$('#udlg').showModal();
+$('#plus1').onclick=openU;$('#plus2').onclick=openU;
+$('#ucl').onclick=()=>$('#udlg').close();
+$('#udlg').addEventListener('click',e=>{if(e.target===$('#udlg'))$('#udlg').close()});
+$('#fin').onchange=e=>{const l=[...e.target.files];e.target.value='';files(l)};
+['dragover','dragenter'].forEach(v=>$('#drop').addEventListener(v,e=>{e.preventDefault();$('#drop').classList.add('over')}));
+['dragleave','drop'].forEach(v=>$('#drop').addEventListener(v,e=>{e.preventDefault();$('#drop').classList.remove('over')}));
+$('#drop').addEventListener('drop',e=>files([...e.dataTransfer.files]));
 </script></body></html>
