@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All-in-One: Free Online Tools, No Upload</title>
+<meta name="description" content="Free online tools for text, code, data, design and more. No sign-up, nothing leaves your browser.">
+<style>
+:root{--bg:#f4f0e8;--ink:#17150f;--card:#fffdf8;--line:#17150f;--acc:#ff5a36;--mut:#6b655a}
+[data-t=dark]{--bg:#16140f;--ink:#f4f0e8;--card:#201d16;--line:#f4f0e8;--mut:#a39d90}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}.logo b{color:var(--acc)}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:700;box-shadow:3px 3px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.hero{padding:36px 0 20px}.hero h1{font-size:clamp(42px,8vw,84px);line-height:.92;letter-spacing:-.045em;margin:0;font-weight:800}
+.hero h1 span{color:var(--acc)}.hero p{max-width:560px;color:var(--mut);font-size:18px}
+.search{display:flex;gap:10px;margin:22px 0}.search input{flex:1;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;font-size:18px;box-shadow:4px 4px 0 var(--line)}
+h2{font-size:26px;letter-spacing:-.03em;margin:44px 0 14px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--line);border-radius:99px;padding:5px 14px;background:var(--card);cursor:pointer;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;box-shadow:4px 4px 0 var(--line);text-align:left;transition:transform .1s}
+.card:hover{transform:translate(-2px,-2px)}.card .i{font-size:28px}.card h3{margin:6px 0 2px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:14px}
+.cat{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:800}
+.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px;color:var(--mut)}.stats b{color:var(--ink);font-size:22px;display:block}
+dialog{border:2px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);width:min(760px,94vw);padding:0;box-shadow:8px 8px 0 var(--line)}
+dialog::backdrop{background:rgba(0,0,0,.45)}.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--line)}
+.dh h3{margin:0}.db{padding:18px;display:grid;gap:10px}
+textarea,.db input,.db select{width:100%;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px}
+textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}
+.out{white-space:pre-wrap;word-break:break-word;border:2px dashed var(--line);border-radius:10px;padding:10px;min-height:44px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+footer{margin:60px 0 30px;padding-top:18px;border-top:2px solid var(--line);color:var(--mut);font-size:14px}
+</style></head><body>
+<div class="w">
+<header><a class="logo" href="/">all<b>in</b>one</a><button class="btn" id="th">Dark</button></header>
+<section class="hero">
+<h1>Every little tool,<br><span>one tab.</span></h1>
+<p>Text, code, data, color and math tools that run right in your browser. No sign-up. No uploads. Nothing is stored anywhere but your own device.</p>
+<div class="stats"><div><b id="n">0</b>tools</div><div><b>0</b>uploads</div><div><b>0</b>accounts</div></div>
+<div class="search"><input id="q" placeholder="Search tools, e.g. json, password, words..." autofocus></div>
+</section>
+<h2>Quick actions</h2><div class="grid" id="quick"></div>
+<h2>Browse all tools</h2><div class="chips" id="chips"></div><div class="grid" id="all" style="margin-top:16px"></div>
+<footer>An independent project. All tools run locally in your browser. Not affiliated with any other site.</footer>
+</div>
+<dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="btn" id="cl">Close</button></div><div class="db" id="dbody"></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d};
+const io=(run,{ph='Paste text here',btn=['Run'],single=false}={})=>({ui:`<textarea id=a placeholder="${ph}"></textarea><div class=row>${btn.map((b,i)=>`<button class=btn data-i=${i}>${b}</button>`).join('')}<button class=btn data-copy>Copy result</button></div><div class=out id=o></div>`,run});
+const T=[
+{id:'json',n:'JSON Formatter',c:'Developer',i:'{ }',d:'Pretty print, minify and validate JSON.',...io((v,i)=>{const j=JSON.parse(v);return i?JSON.stringify(j):JSON.stringify(j,null,2)},{btn:['Format','Minify']})},
+{id:'words',n:'Word Counter',c:'Text',i:'Aa',d:'Count words, characters, sentences and reading time.',...io(v=>{const w=(v.match(/\S+/g)||[]).length;return `Words: ${w}\nCharacters: ${v.length}\nNo spaces: ${v.replace(/\s/g,'').length}\nSentences: ${(v.match(/[.!?]+(\s|$)/g)||[]).length}\nLines: ${v?v.split('\n').length:0}\nReading time: ${Math.max(1,Math.round(w/230))} min`},{btn:['Count']})},
+{id:'case',n:'Case Converter',c:'Text',i:'aA',d:'UPPER, lower, Title, camel and snake case.',...io((v,i)=>{const w=v.toLowerCase().split(/[^a-z0-9]+/i).filter(Boolean);return [v.toUpperCase(),v.toLowerCase(),v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),w.map((x,k)=>k?x[0].toUpperCase()+x.slice(1):x).join(''),w.join('_'),w.join('-')][i]},{btn:['UPPER','lower','Title','camelCase','snake_case','kebab-case']})},
+{id:'b64',n:'Base64',c:'Developer',i:'64',d:'Encode and decode Base64 text.',...io((v,i)=>i?decodeURIComponent(escape(atob(v.trim()))):btoa(unescape(encodeURIComponent(v))),{btn:['Encode','Decode']})},
+{id:'url',n:'URL Encoder',c:'Developer',i:'%',d:'Encode or decode URL components.',...io((v,i)=>i?decodeURIComponent(v):encodeURIComponent(v),{btn:['Encode','Decode']})},
+{id:'dup',n:'Remove Duplicate Lines',c:'Text',i:'≠',d:'Keep only the unique lines.',...io(v=>[...new Set(v.split('\n'))].join('\n'),{btn:['Dedupe']})},
+{id:'sort',n:'Sort Lines',c:'Text',i:'↕',d:'Sort lines A to Z or Z to A.',...io((v,i)=>{const l=v.split('\n').sort((a,b)=>a.localeCompare(b));return (i?l.reverse():l).join('\n')},{btn:['A to Z','Z to A']})},
+{id:'slug',n:'Slug Maker',c:'Text',i:'-',d:'Turn a title into a clean URL slug.',...io(v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),{btn:['Make slug']})},
+{id:'hash',n:'SHA Hash',c:'Developer',i:'#',d:'SHA-1, SHA-256 and SHA-512 of any text.',...io(async(v,i)=>{const a=['SHA-1','SHA-256','SHA-512'][i];const b=await crypto.subtle.digest(a,new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')},{btn:['SHA-1','SHA-256','SHA-512']})},
+{id:'ts',n:'Timestamp Converter',c:'Developer',i:'Ts',d:'Unix time to date, and date to Unix time.',...io(v=>{v=v.trim()||String(Date.now());const d=/^\d+$/.test(v)?new Date(v.length>11?+v:+v*1000):new Date(v);if(isNaN(d))throw Error('Cannot read that date');return `ISO: ${d.toISOString()}\nLocal: ${d.toString()}\nUnix (s): ${Math.floor(d/1000)}\nUnix (ms): ${+d}`},{ph:'Unix time or a date. Leave blank for now.',btn:['Convert']})},
+{id:'pw',n:'Password Generator',c:'Security',i:'***',d:'Strong random passwords made on your device.',...io((v)=>{const n=Math.min(128,Math.max(6,parseInt(v)||20));const s='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*-_=+';const r=crypto.getRandomValues(new Uint32Array(n));return [...r].map(x=>s[x%s.length]).join('')},{ph:'Length (default 20)',btn:['Generate']})},
+{id:'color',n:'Color Converter',c:'Design',i:'Rgb',d:'HEX to RGB and HSL.',...io(v=>{let h=v.trim().replace('#','');if(h.length===3)h=[...h].map(x=>x+x).join('');if(!/^[0-9a-f]{6}$/i.test(h))throw Error('Enter a HEX color like #ff5a36');const n=parseInt(h,16),r=n>>16,g=n>>8&255,b=n&255;const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,dl=mx-mn;let s=dl?dl/(1-Math.abs(2*l-1)):0,hu=0;if(dl){const R=r/255,G=g/255,B=b/255;hu=mx===R?((G-B)/dl)%6:mx===G?(B-R)/dl+2:(R-G)/dl+4;hu=Math.round(hu*60);if(hu<0)hu+=360}return `HEX: #${h.toLowerCase()}\nRGB: rgb(${r}, ${g}, ${b})\nHSL: hsl(${hu}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`},{ph:'#ff5a36',btn:['Convert']})},
+{id:'pct',n:'Percentage Calculator',c:'Math',i:'%',d:'Percent of, percent change and more.',...io(v=>{const [a,b]=v.split(/[ ,]+/).map(Number);if(isNaN(a)||isNaN(b))throw Error('Enter two numbers, like: 20 150');return `${a}% of ${b} = ${a*b/100}\n${a} is ${(a/b*100).toFixed(2)}% of ${b}\nChange from ${a} to ${b} = ${((b-a)/a*100).toFixed(2)}%`},{ph:'Two numbers, e.g. 20 150',btn:['Calculate']})},
+{id:'len',n:'Unit Converter',c:'Math',i:'km',d:'Kilometers, miles, kg, pounds, and Celsius or Fahrenheit.',...io(v=>{const x=parseFloat(v);if(isNaN(x))throw Error('Enter a number');const f=n=>+n.toFixed(4);return `${x} km = ${f(x*0.621371)} mi\n${x} mi = ${f(x/0.621371)} km\n${x} kg = ${f(x*2.20462)} lb\n${x} lb = ${f(x/2.20462)} kg\n${x} °C = ${f(x*9/5+32)} °F\n${x} °F = ${f((x-32)*5/9)} °C`},{ph:'A number',btn:['Convert']})},
+{id:'uuid',n:'UUID Generator',c:'Developer',i:'ID',d:'Random v4 UUIDs, ten at a time.',...io(()=>Array.from({length:10},()=>crypto.randomUUID()).join('\n'),{ph:'Nothing to type, just press Generate',btn:['Generate']})},
+{id:'lorem',n:'Placeholder Text',c:'Design',i:'¶',d:'Filler paragraphs for mockups.',...io(v=>{const w='time river stone paper light window garden market signal engine pocket thread ocean maple quiet harbor copper lantern meadow orbit'.split(' ');const n=Math.min(10,parseInt(v)||3);let o=[];for(let p=0;p<n;p++){let s=[];for(let k=0;k<5;k++){const L=Array.from({length:8+(p+k)%6},(_,j)=>w[(p*7+k*3+j*5)%w.length]);s.push(L.join(' ').replace(/^./,c=>c.toUpperCase())+'.')}o.push(s.join(' '))}return o.join('\n\n')},{ph:'Number of paragraphs (default 3)',btn:['Generate']})},
+{id:'rev',n:'Text Reverser',c:'Text',i:'⇄',d:'Reverse text or the order of words.',...io((v,i)=>i?v.split(/\s+/).reverse().join(' '):[...v].reverse().join(''),{btn:['Reverse letters','Reverse words']})},
+{id:'diff',n:'Line Counter',c:'Text',i:'#',d:'Count lines and empty lines.',...io(v=>{const l=v?v.split('\n'):[];return `Lines: ${l.length}\nEmpty: ${l.filter(x=>!x.trim()).length}\nUnique: ${new Set(l).size}`},{btn:['Count']})},
+];
+const C=['All',...new Set(T.map(t=>t.c))];let cat='All';
+$('#n').textContent=T.length;
+const card=t=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<div class=i>${t.i}</div><div class=cat>${t.c}</div><h3>${t.n}</h3><p>${t.d}</p>`;b.onclick=()=>open(t);return b};
+function draw(){const q=$('#q').value.toLowerCase();const a=$('#all');a.innerHTML='';T.filter(t=>(cat==='All'||t.c===cat)&&(t.n+t.d+t.c).toLowerCase().includes(q)).forEach(t=>a.append(card(t)));if(!a.children.length)a.textContent='No tool matches that yet.';
+$('#chips').innerHTML='';C.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===cat?' on':'');b.textContent=c;b.onclick=()=>{cat=c;draw()};$('#chips').append(b)})}
+['json','pw','words','b64','color','uuid'].forEach(id=>$('#quick').append(card(T.find(t=>t.id===id))));
+$('#q').oninput=draw;draw();
+function open(t){$('#dt').textContent=t.n;const b=$('#dbody');b.innerHTML=t.ui;const a=b.querySelector('#a'),o=b.querySelector('#o');
+b.querySelectorAll('[data-i]').forEach(x=>x.onclick=async()=>{try{o.textContent=await t.run(a.value,+x.dataset.i)}catch(e){o.textContent='Error: '+e.message}});
+b.querySelector('[data-copy]').onclick=()=>navigator.clipboard.writeText(o.textContent);$('#dlg').showModal();a.focus()}
+$('#cl').onclick=()=>$('#dlg').close();
+$('#th').onclick=()=>{const d=document.documentElement;const k=d.dataset.t==='dark'?'light':'dark';d.dataset.t=k;$('#th').textContent=k==='dark'?'Light':'Dark'};
+</script></body></html>
