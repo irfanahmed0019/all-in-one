@@ -2,47 +2,152 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>All-in-One: Free Online Tools, No Upload</title>
 <meta name="description" content="Free online tools for text, code, data, design and more. No sign-up, nothing leaves your browser.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a170f'/%3E%3Ccircle cx='22' cy='24' r='7' fill='%23ff4d2e'/%3E%3Ccircle cx='42' cy='24' r='7' fill='%23ffb020'/%3E%3Ccircle cx='22' cy='42' r='7' fill='%233b82f6'/%3E%3Ccircle cx='42' cy='42' r='7' fill='%2310b981'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f0e8;--ink:#17150f;--card:#fffdf8;--line:#17150f;--acc:#ff5a36;--mut:#6b655a}
-[data-t=dark]{--bg:#16140f;--ink:#f4f0e8;--card:#201d16;--line:#f4f0e8;--mut:#a39d90}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:inherit}.w{max-width:1120px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.logo{font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}.logo b{color:var(--acc)}
+:root{
+--bg:#f6f2ea;--bg2:#eee8da;--ink:#1a170f;--mut:#6f695a;--card:#fffdf7;--line:#1a170f;
+--acc:#ff4d2e;--acc-soft:#ffe9e4;--amber:#ffb020;
+--sh:6px 6px 0 var(--line);--sh-sm:3px 3px 0 var(--line);
+--r:18px;
+}
+[data-t=dark]{
+--bg:#13110c;--bg2:#1b1811;--ink:#f5f1e4;--mut:#a39d8b;--card:#1e1b13;--line:#f5f1e4;
+--acc:#ff6a4d;--acc-soft:#3a211b;--amber:#ffc24d;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;transition:background .25s,color .25s}
+a{color:inherit}
+.w{max-width:1140px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
 button,input,textarea,select{font:inherit;color:inherit}
-.btn{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:700;box-shadow:3px 3px 0 var(--line)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
-.hero{padding:36px 0 20px}.hero h1{font-size:clamp(42px,8vw,84px);line-height:.92;letter-spacing:-.045em;margin:0;font-weight:800}
-.hero h1 span{color:var(--acc)}.hero p{max-width:560px;color:var(--mut);font-size:18px}
-.search{display:flex;gap:10px;margin:22px 0}.search input{flex:1;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px;font-size:18px;box-shadow:4px 4px 0 var(--line)}
-h2{font-size:26px;letter-spacing:-.03em;margin:44px 0 14px;font-weight:800}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid var(--line);border-radius:99px;padding:5px 14px;background:var(--card);cursor:pointer;font-weight:600}
+button{cursor:pointer}
+::selection{background:var(--acc);color:#fff}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.topbar .w{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none}
+.logo .mark{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center;flex:none}
+.logo .mark svg{width:16px;height:16px}
+.logo b{color:var(--acc)}
+.hact{display:flex;gap:10px;align-items:center}
+.btn{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 15px;font-weight:600;box-shadow:var(--sh-sm);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:15px}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+.btn.ghost{background:transparent;box-shadow:none;border-color:transparent}
+.btn.ghost:hover{background:var(--bg2);box-shadow:none;transform:none}
+.btn svg{width:16px;height:16px;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:64px 0 26px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1.2px,transparent 1.2px);background-size:24px 24px;mask-image:linear-gradient(to bottom,black,transparent 78%);-webkit-mask-image:linear-gradient(to bottom,black,transparent 78%);pointer-events:none}
+.hero>*{position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:13.5px;font-weight:600;box-shadow:var(--sh-sm)}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(46px,8.5vw,96px);line-height:.94;letter-spacing:-.045em;margin:22px 0 18px;font-weight:700}
+.hero h1 .hl{position:relative;white-space:nowrap;color:var(--acc)}
+.hero h1 .hl svg{position:absolute;left:0;bottom:-.26em;width:100%;height:.3em}
+.hero p{max-width:600px;color:var(--mut);font-size:18.5px;margin:0 0 26px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.stat{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 18px;box-shadow:var(--sh-sm);min-width:118px}
+.stat b{font-family:"Space Grotesk",sans-serif;font-size:26px;display:block;line-height:1.1;letter-spacing:-.02em}
+.stat span{color:var(--mut);font-size:13.5px;font-weight:500}
+
+/* ---------- search ---------- */
+.search{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:4px 8px 4px 18px;box-shadow:var(--sh);max-width:640px}
+.search svg{width:20px;height:20px;flex:none;color:var(--mut)}
+.search input{flex:1;border:0;background:transparent;padding:13px 0;font-size:17.5px;outline:none;min-width:0}
+.search kbd{border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;font:600 12.5px Inter,sans-serif;color:var(--mut);background:var(--bg);white-space:nowrap}
+@media(max-width:560px){.search kbd{display:none}}
+
+/* ---------- sections ---------- */
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:52px 0 16px;flex-wrap:wrap}
+h2{font-size:29px;letter-spacing:-.03em;margin:0;font-weight:700}
+.sec .hint{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:11px}}
+
+/* ---------- cards ---------- */
+.card{position:relative;border:2px solid var(--line);background:var(--card);border-radius:var(--r);padding:17px 16px 15px;box-shadow:var(--sh-sm);text-align:left;transition:transform .12s,box-shadow .12s;overflow:hidden}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--line)}
+.card:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--line)}
+.tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:700 15px "Space Grotesk",sans-serif;color:var(--c,#666);background:color-mix(in srgb,var(--c,#888) 15%,transparent);border:2px solid color-mix(in srgb,var(--c,#888) 35%,transparent);margin-bottom:11px}
+.card .cat{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--c,var(--acc));font-weight:700}
+.card h3{margin:3px 0 3px;font-size:17.5px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.card .go{position:absolute;top:14px;right:14px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;border:2px solid var(--line);background:var(--bg);opacity:0;transform:translate(4px,-4px);transition:.15s}
+.card:hover .go{opacity:1;transform:none}
+.card .go svg{width:13px;height:13px}
+
+/* ---------- chips ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+.chip{border:2px solid var(--line);border-radius:99px;padding:7px 16px;background:var(--card);font-weight:600;font-size:14.5px;transition:.12s;box-shadow:2px 2px 0 var(--line)}
+.chip:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--line)}
 .chip.on{background:var(--ink);color:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.card{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:16px;cursor:pointer;box-shadow:4px 4px 0 var(--line);text-align:left;transition:transform .1s}
-.card:hover{transform:translate(-2px,-2px)}.card .i{font-size:28px}.card h3{margin:6px 0 2px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:14px}
-.cat{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);font-weight:800}
-.stats{display:flex;gap:24px;flex-wrap:wrap;margin-top:8px;color:var(--mut)}.stats b{color:var(--ink);font-size:22px;display:block}
-dialog{border:2px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);width:min(760px,94vw);padding:0;box-shadow:8px 8px 0 var(--line)}
-dialog::backdrop{background:rgba(0,0,0,.45)}.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:2px solid var(--line)}
-.dh h3{margin:0}.db{padding:18px;display:grid;gap:10px}
-textarea,.db input,.db select{width:100%;border:2px solid var(--line);background:var(--card);border-radius:10px;padding:10px}
-textarea{min-height:150px;font-family:ui-monospace,Menlo,monospace;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}
-.out{white-space:pre-wrap;word-break:break-word;border:2px dashed var(--line);border-radius:10px;padding:10px;min-height:44px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
-footer{margin:60px 0 30px;padding-top:18px;border-top:2px solid var(--line);color:var(--mut);font-size:14px}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:34px;text-align:center;color:var(--mut);grid-column:1/-1}
+
+/* ---------- dialog ---------- */
+dialog{border:2px solid var(--line);border-radius:20px;background:var(--bg);color:var(--ink);width:min(780px,94vw);padding:0;box-shadow:10px 10px 0 var(--line)}
+dialog::backdrop{background:rgba(10,8,4,.5);backdrop-filter:blur(3px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:2px solid var(--line);background:var(--card)}
+.dh h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.db{padding:20px;display:grid;gap:12px}
+textarea,.db input,.db select{width:100%;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:11px 13px}
+textarea:focus,.db input:focus,.search:focus-within{outline:none;border-color:var(--acc)}
+.search:focus-within{box-shadow:6px 6px 0 var(--acc)}
+textarea{min-height:150px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.out{white-space:pre-wrap;word-break:break-word;border:2px dashed var(--line);border-radius:12px;padding:12px 13px;min-height:46px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;background:color-mix(in srgb,var(--card) 60%,transparent)}
+
+/* ---------- footer ---------- */
+footer{margin:70px 0 34px;padding-top:22px;border-top:2px solid var(--line);color:var(--mut);font-size:14.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--acc)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="w">
-<header><a class="logo" href="/">all<b>in</b>one</a><button class="btn" id="th">Dark</button></header>
-<section class="hero">
-<h1>Every little tool,<br><span>one tab.</span></h1>
-<p>Text, code, data, color and math tools that run right in your browser. No sign-up. No uploads. Nothing is stored anywhere but your own device.</p>
-<div class="stats"><div><b id="n">0</b>tools</div><div><b>0</b>uploads</div><div><b>0</b>accounts</div></div>
-<div class="search"><input id="q" placeholder="Search tools, e.g. json, password, words..." autofocus></div>
-</section>
-<h2>Quick actions</h2><div class="grid" id="quick"></div>
-<h2>Browse all tools</h2><div class="chips" id="chips"></div><div class="grid" id="all" style="margin-top:16px"></div>
-<footer>An independent project. All tools run locally in your browser. Not affiliated with any other site.</footer>
+<div class="topbar"><div class="w">
+<a class="logo" href="/"><span class="mark"><svg viewBox="0 0 64 64" fill="none"><circle cx="22" cy="24" r="8" fill="#ff4d2e"/><circle cx="42" cy="24" r="8" fill="#ffb020"/><circle cx="22" cy="42" r="8" fill="#3b82f6"/><circle cx="42" cy="42" r="8" fill="#10b981"/></svg></span>all<b>in</b>one</a>
+<div class="hact">
+<a class="btn ghost" href="https://github.com/irfanahmed0019/all-in-one" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a>
+<button class="btn" id="th"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span id="thl">Dark</span></button>
 </div>
+</div></div>
+
+<div class="w">
+<section class="hero">
+<span class="eyebrow"><span class="dot"></span>Free forever &middot; runs 100% in your browser</span>
+<h1>Every little tool,<br><span class="hl">one tab.<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M2 15 Q 50 4 100 12 T 198 8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" opacity=".45"/></svg></span></h1>
+<p>Text, code, data, color and math tools that run right here on your device. No sign-up. No uploads. Nothing you type ever leaves this page.</p>
+<div class="stats">
+<div class="stat"><b id="n">0</b><span>tools</span></div>
+<div class="stat"><b>0</b><span>uploads</span></div>
+<div class="stat"><b>0</b><span>accounts</span></div>
+<div class="stat"><b>&infin;</b><span>uses</span></div>
+</div>
+<div class="search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+<input id="q" placeholder="Search tools, e.g. json, password, words..." autofocus>
+<kbd>/ to search</kbd>
+</div>
+</section>
+
+<div class="sec"><h2>Quick actions</h2><span class="hint">The six most-used tools, one click away</span></div>
+<div class="grid" id="quick"></div>
+
+<div class="sec"><h2>Browse all tools</h2><span class="hint" id="count"></span></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="all"></div>
+
+<footer>
+<div>An independent project. All tools run locally in your browser. Not affiliated with any other site.</div>
+<div><a href="https://github.com/irfanahmed0019/all-in-one" target="_blank" rel="noopener">Source on GitHub</a></div>
+</footer>
+</div>
+
 <dialog id="dlg"><div class="dh"><h3 id="dt"></h3><button class="btn" id="cl">Close</button></div><div class="db" id="dbody"></div></dialog>
 <script>
 const $=s=>document.querySelector(s);
@@ -54,30 +159,36 @@ const T=[
 {id:'case',n:'Case Converter',c:'Text',i:'aA',d:'UPPER, lower, Title, camel and snake case.',...io((v,i)=>{const w=v.toLowerCase().split(/[^a-z0-9]+/i).filter(Boolean);return [v.toUpperCase(),v.toLowerCase(),v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()),w.map((x,k)=>k?x[0].toUpperCase()+x.slice(1):x).join(''),w.join('_'),w.join('-')][i]},{btn:['UPPER','lower','Title','camelCase','snake_case','kebab-case']})},
 {id:'b64',n:'Base64',c:'Developer',i:'64',d:'Encode and decode Base64 text.',...io((v,i)=>i?decodeURIComponent(escape(atob(v.trim()))):btoa(unescape(encodeURIComponent(v))),{btn:['Encode','Decode']})},
 {id:'url',n:'URL Encoder',c:'Developer',i:'%',d:'Encode or decode URL components.',...io((v,i)=>i?decodeURIComponent(v):encodeURIComponent(v),{btn:['Encode','Decode']})},
-{id:'dup',n:'Remove Duplicate Lines',c:'Text',i:'≠',d:'Keep only the unique lines.',...io(v=>[...new Set(v.split('\n'))].join('\n'),{btn:['Dedupe']})},
-{id:'sort',n:'Sort Lines',c:'Text',i:'↕',d:'Sort lines A to Z or Z to A.',...io((v,i)=>{const l=v.split('\n').sort((a,b)=>a.localeCompare(b));return (i?l.reverse():l).join('\n')},{btn:['A to Z','Z to A']})},
+{id:'dup',n:'Remove Duplicate Lines',c:'Text',i:'â ',d:'Keep only the unique lines.',...io(v=>[...new Set(v.split('\n'))].join('\n'),{btn:['Dedupe']})},
+{id:'sort',n:'Sort Lines',c:'Text',i:'â',d:'Sort lines A to Z or Z to A.',...io((v,i)=>{const l=v.split('\n').sort((a,b)=>a.localeCompare(b));return (i?l.reverse():l).join('\n')},{btn:['A to Z','Z to A']})},
 {id:'slug',n:'Slug Maker',c:'Text',i:'-',d:'Turn a title into a clean URL slug.',...io(v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),{btn:['Make slug']})},
 {id:'hash',n:'SHA Hash',c:'Developer',i:'#',d:'SHA-1, SHA-256 and SHA-512 of any text.',...io(async(v,i)=>{const a=['SHA-1','SHA-256','SHA-512'][i];const b=await crypto.subtle.digest(a,new TextEncoder().encode(v));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')},{btn:['SHA-1','SHA-256','SHA-512']})},
 {id:'ts',n:'Timestamp Converter',c:'Developer',i:'Ts',d:'Unix time to date, and date to Unix time.',...io(v=>{v=v.trim()||String(Date.now());const d=/^\d+$/.test(v)?new Date(v.length>11?+v:+v*1000):new Date(v);if(isNaN(d))throw Error('Cannot read that date');return `ISO: ${d.toISOString()}\nLocal: ${d.toString()}\nUnix (s): ${Math.floor(d/1000)}\nUnix (ms): ${+d}`},{ph:'Unix time or a date. Leave blank for now.',btn:['Convert']})},
 {id:'pw',n:'Password Generator',c:'Security',i:'***',d:'Strong random passwords made on your device.',...io((v)=>{const n=Math.min(128,Math.max(6,parseInt(v)||20));const s='abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%^&*-_=+';const r=crypto.getRandomValues(new Uint32Array(n));return [...r].map(x=>s[x%s.length]).join('')},{ph:'Length (default 20)',btn:['Generate']})},
 {id:'color',n:'Color Converter',c:'Design',i:'Rgb',d:'HEX to RGB and HSL.',...io(v=>{let h=v.trim().replace('#','');if(h.length===3)h=[...h].map(x=>x+x).join('');if(!/^[0-9a-f]{6}$/i.test(h))throw Error('Enter a HEX color like #ff5a36');const n=parseInt(h,16),r=n>>16,g=n>>8&255,b=n&255;const mx=Math.max(r,g,b)/255,mn=Math.min(r,g,b)/255,l=(mx+mn)/2,dl=mx-mn;let s=dl?dl/(1-Math.abs(2*l-1)):0,hu=0;if(dl){const R=r/255,G=g/255,B=b/255;hu=mx===R?((G-B)/dl)%6:mx===G?(B-R)/dl+2:(R-G)/dl+4;hu=Math.round(hu*60);if(hu<0)hu+=360}return `HEX: #${h.toLowerCase()}\nRGB: rgb(${r}, ${g}, ${b})\nHSL: hsl(${hu}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`},{ph:'#ff5a36',btn:['Convert']})},
 {id:'pct',n:'Percentage Calculator',c:'Math',i:'%',d:'Percent of, percent change and more.',...io(v=>{const [a,b]=v.split(/[ ,]+/).map(Number);if(isNaN(a)||isNaN(b))throw Error('Enter two numbers, like: 20 150');return `${a}% of ${b} = ${a*b/100}\n${a} is ${(a/b*100).toFixed(2)}% of ${b}\nChange from ${a} to ${b} = ${((b-a)/a*100).toFixed(2)}%`},{ph:'Two numbers, e.g. 20 150',btn:['Calculate']})},
-{id:'len',n:'Unit Converter',c:'Math',i:'km',d:'Kilometers, miles, kg, pounds, and Celsius or Fahrenheit.',...io(v=>{const x=parseFloat(v);if(isNaN(x))throw Error('Enter a number');const f=n=>+n.toFixed(4);return `${x} km = ${f(x*0.621371)} mi\n${x} mi = ${f(x/0.621371)} km\n${x} kg = ${f(x*2.20462)} lb\n${x} lb = ${f(x/2.20462)} kg\n${x} °C = ${f(x*9/5+32)} °F\n${x} °F = ${f((x-32)*5/9)} °C`},{ph:'A number',btn:['Convert']})},
+{id:'len',n:'Unit Converter',c:'Math',i:'km',d:'Kilometers, miles, kg, pounds, and Celsius or Fahrenheit.',...io(v=>{const x=parseFloat(v);if(isNaN(x))throw Error('Enter a number');const f=n=>+n.toFixed(4);return `${x} km = ${f(x*0.621371)} mi\n${x} mi = ${f(x/0.621371)} km\n${x} kg = ${f(x*2.20462)} lb\n${x} lb = ${f(x/2.20462)} kg\n${x} Â°C = ${f(x*9/5+32)} Â°F\n${x} Â°F = ${f((x-32)*5/9)} Â°C`},{ph:'A number',btn:['Convert']})},
 {id:'uuid',n:'UUID Generator',c:'Developer',i:'ID',d:'Random v4 UUIDs, ten at a time.',...io(()=>Array.from({length:10},()=>crypto.randomUUID()).join('\n'),{ph:'Nothing to type, just press Generate',btn:['Generate']})},
-{id:'lorem',n:'Placeholder Text',c:'Design',i:'¶',d:'Filler paragraphs for mockups.',...io(v=>{const w='time river stone paper light window garden market signal engine pocket thread ocean maple quiet harbor copper lantern meadow orbit'.split(' ');const n=Math.min(10,parseInt(v)||3);let o=[];for(let p=0;p<n;p++){let s=[];for(let k=0;k<5;k++){const L=Array.from({length:8+(p+k)%6},(_,j)=>w[(p*7+k*3+j*5)%w.length]);s.push(L.join(' ').replace(/^./,c=>c.toUpperCase())+'.')}o.push(s.join(' '))}return o.join('\n\n')},{ph:'Number of paragraphs (default 3)',btn:['Generate']})},
-{id:'rev',n:'Text Reverser',c:'Text',i:'⇄',d:'Reverse text or the order of words.',...io((v,i)=>i?v.split(/\s+/).reverse().join(' '):[...v].reverse().join(''),{btn:['Reverse letters','Reverse words']})},
+{id:'lorem',n:'Placeholder Text',c:'Design',i:'Â¶',d:'Filler paragraphs for mockups.',...io(v=>{const w='time river stone paper light window garden market signal engine pocket thread ocean maple quiet harbor copper lantern meadow orbit'.split(' ');const n=Math.min(10,parseInt(v)||3);let o=[];for(let p=0;p<n;p++){let s=[];for(let k=0;k<5;k++){const L=Array.from({length:8+(p+k)%6},(_,j)=>w[(p*7+k*3+j*5)%w.length]);s.push(L.join(' ').replace(/^./,c=>c.toUpperCase())+'.')}o.push(s.join(' '))}return o.join('\n\n')},{ph:'Number of paragraphs (default 3)',btn:['Generate']})},
+{id:'rev',n:'Text Reverser',c:'Text',i:'â',d:'Reverse text or the order of words.',...io((v,i)=>i?v.split(/\s+/).reverse().join(' '):[...v].reverse().join(''),{btn:['Reverse letters','Reverse words']})},
 {id:'diff',n:'Line Counter',c:'Text',i:'#',d:'Count lines and empty lines.',...io(v=>{const l=v?v.split('\n'):[];return `Lines: ${l.length}\nEmpty: ${l.filter(x=>!x.trim()).length}\nUnique: ${new Set(l).size}`},{btn:['Count']})},
 ];
+const CC={Developer:'#3b82f6',Text:'#8b5cf6',Security:'#ef4444',Design:'#ec4899',Math:'#10b981'};
 const C=['All',...new Set(T.map(t=>t.c))];let cat='All';
 $('#n').textContent=T.length;
-const card=t=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<div class=i>${t.i}</div><div class=cat>${t.c}</div><h3>${t.n}</h3><p>${t.d}</p>`;b.onclick=()=>open(t);return b};
-function draw(){const q=$('#q').value.toLowerCase();const a=$('#all');a.innerHTML='';T.filter(t=>(cat==='All'||t.c===cat)&&(t.n+t.d+t.c).toLowerCase().includes(q)).forEach(t=>a.append(card(t)));if(!a.children.length)a.textContent='No tool matches that yet.';
+$('#count').textContent=T.length+' tools and growing';
+const card=t=>{const b=document.createElement('button');b.className='card';b.style.setProperty('--c',CC[t.c]||'#888');
+b.innerHTML=`<span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span><div class=tile>${t.i}</div><div class=cat>${t.c}</div><h3>${t.n}</h3><p>${t.d}</p>`;b.onclick=()=>open(t);return b};
+function draw(){const q=$('#q').value.toLowerCase();const a=$('#all');a.innerHTML='';const hits=T.filter(t=>(cat==='All'||t.c===cat)&&(t.n+t.d+t.c).toLowerCase().includes(q));hits.forEach(t=>a.append(card(t)));if(!hits.length){const e=document.createElement('div');e.className='empty';e.textContent='No tool matches that yet. Try another word.';a.append(e)}
 $('#chips').innerHTML='';C.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===cat?' on':'');b.textContent=c;b.onclick=()=>{cat=c;draw()};$('#chips').append(b)})}
 ['json','pw','words','b64','color','uuid'].forEach(id=>$('#quick').append(card(T.find(t=>t.id===id))));
 $('#q').oninput=draw;draw();
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('#q')&&!$('#dlg').open){e.preventDefault();$('#q').focus()}});
 function open(t){$('#dt').textContent=t.n;const b=$('#dbody');b.innerHTML=t.ui;const a=b.querySelector('#a'),o=b.querySelector('#o');
 b.querySelectorAll('[data-i]').forEach(x=>x.onclick=async()=>{try{o.textContent=await t.run(a.value,+x.dataset.i)}catch(e){o.textContent='Error: '+e.message}});
 b.querySelector('[data-copy]').onclick=()=>navigator.clipboard.writeText(o.textContent);$('#dlg').showModal();a.focus()}
 $('#cl').onclick=()=>$('#dlg').close();
-$('#th').onclick=()=>{const d=document.documentElement;const k=d.dataset.t==='dark'?'light':'dark';d.dataset.t=k;$('#th').textContent=k==='dark'?'Light':'Dark'};
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+$('#th').onclick=()=>{const d=document.documentElement;const k=d.dataset.t==='dark'?'light':'dark';d.dataset.t=k;$('#thl').textContent=k==='dark'?'Light':'Dark';try{localStorage.setItem('aio-t',k)}catch(e){}};
+try{if(localStorage.getItem('aio-t')==='dark'){document.documentElement.dataset.t='dark';$('#thl').textContent='Light'}}catch(e){}
 </script></body></html>
